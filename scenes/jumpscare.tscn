@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://uade2lwxeq1k"]
+
+[ext_resource type="Script" uid="uid://c5wqhvhu7umjk" path="res://scenes/jumpscare.gd" id="1_0krjb"]
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_qkndy"]
+file = "res://assets/foxy.ogg"
+
+[node name="Jumpscare" type="Control" unique_id=603771559]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0krjb")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=568447112]
+visible = false
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="CanvasLayer" unique_id=1858373109]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -670.0
+offset_top = -379.0
+offset_right = 670.0
+offset_bottom = 379.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = SubResource("VideoStreamTheora_qkndy")
+volume_db = 23.999996
+
+[node name="Timer" type="Timer" parent="." unique_id=1931242551]
+
+[connection signal="finished" from="CanvasLayer/VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

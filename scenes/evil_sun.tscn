@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cakn7ll7j8tkv"]
+
+[ext_resource type="Script" uid="uid://cbmqd4bjhtc2o" path="res://scenes/evil_sun.gd" id="1_sivrg"]
+[ext_resource type="Texture2D" uid="uid://cb0mduw8t5bl8" path="res://assets/sun.png" id="1_snsi6"]
+[ext_resource type="Texture2D" uid="uid://m1tp4pge1cmf" path="res://assets/warning arrows.png" id="3_epu8i"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bkp3o"]
+radius = 19.026299
+
+[node name="EvilSun" type="Area2D" unique_id=1896134570]
+collision_layer = 2
+script = ExtResource("1_sivrg")
+
+[node name="SunSprite2D" type="Sprite2D" parent="." unique_id=245365248]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_snsi6")
+
+[node name="ArrowNode2D" type="Node2D" parent="SunSprite2D" unique_id=597082365]
+scale = Vector2(2, 2)
+
+[node name="ArrowsSprite2D" type="Sprite2D" parent="SunSprite2D/ArrowNode2D" unique_id=1400154547]
+texture_filter = 1
+position = Vector2(251, 0)
+texture = ExtResource("3_epu8i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=956530637]
+shape = SubResource("CircleShape2D_bkp3o")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1518028474]
+
+[node name="Timer" type="Timer" parent="." unique_id=1466676259]
+wait_time = 12.0
+
+[node name="AttackDuration" type="Timer" parent="." unique_id=844399617]
+wait_time = 3.0
+one_shot = true
+
+[node name="MoveDuration" type="Timer" parent="." unique_id=311046714]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="AttackDuration" to="." method="_on_attack_duration_timeout"]

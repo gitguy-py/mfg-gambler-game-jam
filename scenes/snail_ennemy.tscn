@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://cevkglfd7ru32"]
+
+[ext_resource type="Texture2D" uid="uid://drk3d8rpd7oy5" path="res://assets/snail anim.png" id="1_l2x1x"]
+[ext_resource type="Script" uid="uid://cimx7e2esngpy" path="res://scenes/snail_ennemy.gd" id="1_rov8s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l4wpc"]
+size = Vector2(22, 13)
+
+[sub_resource type="Animation" id="Animation_rov8s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SnailSprite2D:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 29, 16)]
+}
+
+[sub_resource type="Animation" id="Animation_yt70j"]
+resource_name = "snail animation"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SnailSprite2D:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(0, 0, 29, 16), Rect2(30, 0, 32, 16), Rect2(63, 0, 34, 16), Rect2(98, 0, 31, 16)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q10on"]
+_data = {
+&"RESET": SubResource("Animation_rov8s"),
+&"snail animation": SubResource("Animation_yt70j")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bkp3o"]
+size = Vector2(16, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bkp3o"]
+atlas = ExtResource("1_l2x1x")
+region = Rect2(0, 0, 29, 16)
+
+[node name="SnailEnnemy" type="Area2D" unique_id=1403368228]
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("1_rov8s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1311244695]
+position = Vector2(1, 1.5)
+shape = SubResource("RectangleShape2D_l4wpc")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=518908590]
+libraries/ = SubResource("AnimationLibrary_q10on")
+autoplay = &"snail animation"
+
+[node name="HitArea" type="Area2D" parent="." unique_id=1756645010]
+
+[node name="Hitbox" type="CollisionShape2D" parent="HitArea" unique_id=973239003]
+position = Vector2(0, -6.5)
+shape = SubResource("RectangleShape2D_bkp3o")
+
+[node name="SnailSprite2D" type="Sprite2D" parent="." unique_id=953802660]
+texture_filter = 1
+texture = SubResource("AtlasTexture_bkp3o")
+
+[node name="NoStomp" type="Timer" parent="." unique_id=570962146]
+wait_time = 0.2
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="HitArea" to="." method="_on_hit_area_body_entered"]

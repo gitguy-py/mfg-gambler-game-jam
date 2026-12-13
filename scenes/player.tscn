@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://6nlsbjnk6v6q"]
+
+[ext_resource type="Script" uid="uid://bffmr2l8twadx" path="res://scenes/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://chgpsffhhspoc" path="res://assets/knight.png" id="2_g2els"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bkp3o"]
+size = Vector2(14, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npkau"]
+atlas = ExtResource("2_g2els")
+region = Rect2(9, 9, 13, 19)
+
+[sub_resource type="Animation" id="Animation_g2els"]
+resource_name = "Move"
+length = 1.5999999999999999
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerSprite:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(8, 74, 14, 18), Rect2(41, 74, 13, 18), Rect2(73, 74, 13, 18), Rect2(105, 74, 13, 18), Rect2(136, 74, 14, 18), Rect2(169, 74, 13, 18), Rect2(201, 74, 13, 18), Rect2(233, 74, 13, 18), Rect2(8, 106, 14, 17), Rect2(41, 106, 13, 18), Rect2(73, 106, 13, 18), Rect2(105, 106, 13, 18), Rect2(136, 106, 14, 18), Rect2(169, 106, 13, 18), Rect2(201, 106, 13, 18), Rect2(233, 106, 13, 18)]
+}
+
+[sub_resource type="Animation" id="Animation_qhqgy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerSprite:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(9, 9, 13, 19)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dqkch"]
+_data = {
+&"Move": SubResource("Animation_g2els"),
+&"RESET": SubResource("Animation_qhqgy")
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=407590332]
+collision_mask = 14
+script = ExtResource("1_g2els")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1738365707]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_bkp3o")
+
+[node name="PlayerSprite" type="Sprite2D" parent="." unique_id=1010842709]
+texture_filter = 1
+scale = Vector2(1.0729243, 1.0729243)
+texture = SubResource("AtlasTexture_npkau")
+
+[node name="MoveCD" type="Timer" parent="." unique_id=1165930947]
+wait_time = 10.0
+one_shot = true
+
+[node name="NoMoveRange" type="Timer" parent="." unique_id=1425855377]
+wait_time = 3.0
+one_shot = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1435502768]
+
+[node name="HealthLabel" type="Label" parent="CanvasLayer" unique_id=2066966767]
+anchors_preset = -1
+anchor_left = 0.033854168
+anchor_top = 0.050925925
+anchor_right = 0.18836805
+anchor_bottom = 0.15123457
+offset_right = -117.0
+offset_bottom = -42.0
+theme_override_font_sizes/font_size = 47
+text = "Lives : 3"
+metadata/_edit_use_anchors_ = true
+
+[node name="JumpsLabel" type="Label" parent="CanvasLayer" unique_id=1741687034]
+visible = false
+anchors_preset = -1
+anchor_left = 0.65625
+anchor_top = 0.050925925
+anchor_right = 0.9340278
+anchor_bottom = 0.15123457
+theme_override_font_sizes/font_size = 47
+text = "Jumps left : 20"
+metadata/_edit_use_anchors_ = true
+
+[node name="InputsLabel" type="Label" parent="CanvasLayer" unique_id=1181464072]
+visible = false
+offset_left = 16.0
+offset_top = 523.0
+offset_right = 89.0
+offset_bottom = 631.0
+theme_override_font_sizes/font_size = 24
+text = "Left : 
+Right: 
+Jump: "
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1821582507]
+libraries/ = SubResource("AnimationLibrary_dqkch")
+
+[connection signal="timeout" from="MoveCD" to="." method="_on_move_cd_timeout"]
+[connection signal="timeout" from="NoMoveRange" to="." method="_on_no_move_range_timeout"]

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://ctoibicjh4t4d"]
+
+[ext_resource type="Script" uid="uid://c435pefdybstq" path="res://scenes/text_box.gd" id="1_wscpg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l4wpc"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+
+[node name="TextBox" type="Control" unique_id=42919410]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wscpg")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=221007314]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1378466415]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0.10069445
+anchor_top = 0.6697531
+anchor_right = 0.8993056
+anchor_bottom = 0.91049385
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_l4wpc")
+text = "test ffgfghgfhifdgj bdfbdgbdgigdhc bh  oy yg t tfu yguif-_tgu hhuyèp gy_i ukhu yo_g h gyi ubhj uyg iukh 
+"
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true

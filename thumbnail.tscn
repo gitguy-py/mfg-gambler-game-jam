@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bwmeldyop0ioe"]
+
+[ext_resource type="Texture2D" uid="uid://b03p3srrra13j" path="res://assets/GrassLand/Background/GrassLand_Background_1.png" id="1_i5wbl"]
+[ext_resource type="Texture2D" uid="uid://crleig2oe7flp" path="res://assets/moai.png" id="2_xw14l"]
+[ext_resource type="Texture2D" uid="uid://chgpsffhhspoc" path="res://assets/knight.png" id="3_t7lj5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bkp3o"]
+atlas = ExtResource("3_t7lj5")
+region = Rect2(9, 9, 13, 19)
+
+[node name="Thumbnail" type="Control" unique_id=1115075749]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GrassLandBackground1" type="Sprite2D" parent="." unique_id=94153143]
+position = Vector2(643, 267)
+texture = ExtResource("1_i5wbl")
+
+[node name="ParallaxClouds" type="Parallax2D" parent="." unique_id=1900421724]
+scroll_scale = Vector2(0.104, 1)
+scroll_offset = Vector2(-22, -3)
+repeat_size = Vector2(428.825, 125.085)
+repeat_times = 10
+
+[node name="Clouds" type="Sprite2D" parent="ParallaxClouds" unique_id=275573629]
+texture_filter = 1
+position = Vector2(639, 63)
+scale = Vector2(1.232, 1.232)
+texture = ExtResource("1_i5wbl")
+
+[node name="Moai" type="Sprite2D" parent="." unique_id=1034242773]
+texture_filter = 1
+position = Vector2(2448.0002, -318.00003)
+scale = Vector2(4.154669, 4.154669)
+texture = ExtResource("2_xw14l")
+
+[node name="Knight" type="Sprite2D" parent="." unique_id=1288574348]
+texture_filter = 1
+position = Vector2(2264, -297)
+rotation = -0.2617994
+scale = Vector2(3.1883047, 3.1883047)
+texture = SubResource("AtlasTexture_bkp3o")

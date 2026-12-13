@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cx1a1lkq73tw8"]
+
+[ext_resource type="Script" uid="uid://bm4c8laqop3it" path="res://scenes/ending.gd" id="1_2x1jc"]
+[ext_resource type="Shader" uid="uid://hiatud84lhuj" path="res://aurashader.gdshader" id="1_fyrdv"]
+[ext_resource type="Texture2D" uid="uid://crleig2oe7flp" path="res://assets/moai.png" id="1_mqjok"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fpun6"]
+radius = 34.0
+height = 96.0
+
+[sub_resource type="Gradient" id="Gradient_fyrdv"]
+offsets = PackedFloat32Array(0.059701502, 0.24626863, 0.41791046)
+colors = PackedColorArray(1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nfmnx"]
+gradient = SubResource("Gradient_fyrdv")
+width = 85
+height = 35
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2x1jc"]
+shader = ExtResource("1_fyrdv")
+shader_parameter/maxLineWidth = 0.0
+shader_parameter/minLineWidth = 10.49600049856
+shader_parameter/speed = 2.8370001347575
+shader_parameter/blockSize = 16.704000793440002
+shader_parameter/color = SubResource("GradientTexture2D_nfmnx")
+shader_parameter/gradientResolution = 30
+shader_parameter/tolerance = 0.0
+
+[node name="Ending" type="Area2D" unique_id=520016508]
+collision_layer = 8
+script = ExtResource("1_2x1jc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=593215840]
+position = Vector2(1, -1)
+shape = SubResource("CapsuleShape2D_fpun6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1082145052]
+texture_filter = 1
+material = SubResource("ShaderMaterial_2x1jc")
+scale = Vector2(2.4, 2.4)
+texture = ExtResource("1_mqjok")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

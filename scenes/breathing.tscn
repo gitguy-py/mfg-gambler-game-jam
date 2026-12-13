@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://b1jdatu8m2dxy"]
+
+[ext_resource type="Script" uid="uid://dso8w5nprdu0" path="res://scenes/breathing.gd" id="1_ny2va"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bkp3o"]
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 1000
+corner_radius_top_right = 1000
+corner_radius_bottom_right = 1000
+corner_radius_bottom_left = 1000
+
+[node name="Breathing" type="Control" unique_id=206798509]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ny2va")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1423417055]
+
+[node name="BreathButton" type="Button" parent="CanvasLayer" unique_id=331330442]
+offset_right = 150.0
+offset_bottom = 150.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_bkp3o")
+text = "BREATH"
+
+[node name="BreathCD" type="Timer" parent="." unique_id=242905436]
+wait_time = 2.0
+one_shot = true
+
+[node name="BreathDeadZone" type="Timer" parent="." unique_id=1786589298]
+wait_time = 15.0
+
+[connection signal="pressed" from="CanvasLayer/BreathButton" to="." method="_on_breath_button_pressed"]
+[connection signal="timeout" from="BreathCD" to="." method="_on_breath_cd_timeout"]
+[connection signal="timeout" from="BreathDeadZone" to="." method="_on_breath_dead_zone_timeout"]
