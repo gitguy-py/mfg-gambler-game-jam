@@ -5,7 +5,7 @@ const SNAIL_ENNEMY = preload("res://scenes/snail_ennemy.tscn")
 
 @onready var player = $"../Player"
 @onready var plr_start_pos = player.global_position
-var current_level = 12
+var current_level = 0
 
 var active_curses = []
 var all_curses = ["You are now twice as big.",
