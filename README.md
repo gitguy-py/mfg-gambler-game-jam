@@ -18,7 +18,7 @@ Here are all of the curses if you want to know them, they will appear in a rando
   -you have a limited amount of jumps
   -a button appears and you have to click it within 10 seconds or else you go back to the start
 
-to play on windows you need to decompress the statue.zip file
+you can play on the itch.io web page, there is no windows version
 no ai was used
 
 idk what to put in a readme so sorry if its bad
