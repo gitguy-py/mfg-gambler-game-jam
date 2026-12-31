@@ -22,4 +22,4 @@ Here are all of the curses if you want to know them, they will appear in a rando
 you can play on the itch.io web page, there is no windows version
 no ai was used
 
-idk what to put in a readme so sorry if its bad
+idk what to put in a readme sorry if its bad
